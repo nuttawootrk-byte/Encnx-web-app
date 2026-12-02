@@ -1,0 +1,6 @@
+{
+  "name": "EnCnx — แพลตฟอร์มนัดหมายงานเอนเตอร์เทนและเพื่อนดื่ม เชียงใหม่",
+  "description": "แพลตฟอร์มนัดหมายงานเอนเตอร์เทนและเพื่อนดื่มในจังหวัดเชียงใหม่ เชื่อมต่อข้อมูลแบบเรียลไทม์ผ่าน Firebase",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

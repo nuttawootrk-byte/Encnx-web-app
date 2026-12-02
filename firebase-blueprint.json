@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered EnCnx user account profile synced with Android app.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "preferredRole": { "type": "string", "enum": ["EMPLOYER", "TALENT"] },
+        "preferredZone": { "type": "string", "enum": ["NIMMAN", "OLD_CITY", "SANTITHAM", "CHANG_KLAN", "MAE_HIA", "SAN_SAI"] },
+        "preferredZoneLabel": { "type": "string", "maxLength": 80 },
+        "avatarPhotoData": { "type": "string", "maxLength": 320000 },
+        "blockedTalentIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "phone", "preferredRole", "preferredZone", "createdAt", "updatedAt"]
+    },
+    "TalentProfile": {
+      "title": "TalentProfile",
+      "description": "Opt-in entertainment and companion talent profile.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "nickname": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "age": { "type": "integer" },
+        "gender": { "type": "string", "enum": ["ALL", "FEMALE", "MALE", "LGBTQ"] },
+        "zones": { "type": "array" },
+        "customZoneLabel": { "type": "string", "maxLength": 80 },
+        "styles": { "type": "array" },
+        "skills": { "type": "array" },
+        "hourlyRate": { "type": "integer" },
+        "sessionRate": { "type": "integer" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "availableToday": { "type": "boolean" },
+        "bio": { "type": "string", "maxLength": 600 },
+        "customPhotoData": { "type": "string", "maxLength": 320000 },
+        "accentIndex": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nickname", "age", "gender", "zones", "hourlyRate", "sessionRate", "status", "createdAt", "updatedAt"]
+    },
+    "JobPost": {
+      "title": "JobPost",
+      "description": "Employer job listing for Chiang Mai entertainment or companion appointments.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "employerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "venueName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "zone": { "type": "string", "enum": ["NIMMAN", "OLD_CITY", "SANTITHAM", "CHANG_KLAN", "MAE_HIA", "SAN_SAI"] },
+        "dateTimeLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "jobType": { "type": "string", "enum": ["DRINK_COMPANION", "BARTEND_TABLE", "DINING_BUDDY", "TOUR_HANGOUT"] },
+        "headcountNeeded": { "type": "integer" },
+        "budgetAmount": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 800 },
+        "urgent": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["OPEN", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "employerName", "venueName", "zone", "dateTimeLabel", "jobType", "headcountNeeded", "budgetAmount", "status", "createdAt", "updatedAt"]
+    },
+    "SeekPost": {
+      "title": "SeekPost",
+      "description": "Talent availability post with 1-5 comp card photos.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "talentId": { "type": "string", "maxLength": 128 },
+        "talentName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "headline": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "zone": { "type": "string", "enum": ["NIMMAN", "OLD_CITY", "SANTITHAM", "CHANG_KLAN", "MAE_HIA", "SAN_SAI"] },
+        "customZoneLabel": { "type": "string", "maxLength": 80 },
+        "availableTimeLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "jobTypes": { "type": "array" },
+        "customTagLabel": { "type": "string", "maxLength": 60 },
+        "expectedRate": { "type": "integer" },
+        "notes": { "type": "string", "maxLength": 800 },
+        "compCardPhotos": { "type": "array" },
+        "availableNow": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ACTIVE", "CLOSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "talentId", "talentName", "headline", "zone", "availableTimeLabel", "jobTypes", "expectedRate", "compCardPhotos", "status", "createdAt", "updatedAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct conversation thread between employer and talent.",
+      "type": "object",
+      "properties": {
+        "employerUid": { "type": "string", "maxLength": 128 },
+        "talentUid": { "type": "string", "maxLength": 128 },
+        "participantUids": { "type": "array" },
+        "talentName": { "type": "string", "maxLength": 80 },
+        "employerName": { "type": "string", "maxLength": 80 },
+        "zone": { "type": "string", "enum": ["NIMMAN", "OLD_CITY", "SANTITHAM", "CHANG_KLAN", "MAE_HIA", "SAN_SAI"] },
+        "jobPostId": { "type": "string", "maxLength": 128 },
+        "lastBookingStatus": { "type": "string", "maxLength": 40 },
+        "lastMessageText": { "type": "string", "maxLength": 500 },
+        "lastSenderUid": { "type": "string", "maxLength": 128 },
+        "lastMessageTimeLabel": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["employerUid", "talentUid", "participantUids", "talentName", "employerName", "zone", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time text or image message inside a chat thread.",
+      "type": "object",
+      "properties": {
+        "threadId": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "senderIsEmployer": { "type": "boolean" },
+        "participantUids": { "type": "array" },
+        "text": { "type": "string", "maxLength": 1000 },
+        "timestampLabel": { "type": "string", "maxLength": 40 },
+        "imageUri": { "type": "string", "maxLength": 320000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["threadId", "senderUid", "senderIsEmployer", "participantUids", "text", "timestampLabel", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "In-app notification addressed to a specific recipient UID.",
+      "type": "object",
+      "properties": {
+        "recipientUid": { "type": "string", "maxLength": 128 },
+        "senderUid": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 400 },
+        "type": { "type": "string", "maxLength": 40 },
+        "threadId": { "type": "string", "maxLength": 128 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientUid", "title", "body", "createdAt"]
+    },
+    "UserReport": {
+      "title": "UserReport",
+      "description": "Safety report submitted by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string", "maxLength": 128 },
+        "targetUid": { "type": "string", "maxLength": 128 },
+        "targetName": { "type": "string", "maxLength": 80 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 800 },
+        "threadId": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["OPEN"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "targetUid", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles keyed by Firebase Auth UID."
+    },
+    "/talents/{uid}": {
+      "schema": { "$ref": "#/entities/TalentProfile" },
+      "description": "Opt-in talent profiles queried where status == ACTIVE."
+    },
+    "/job_posts/{postId}": {
+      "schema": { "$ref": "#/entities/JobPost" },
+      "description": "Employer job posts queried where status == OPEN."
+    },
+    "/seek_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SeekPost" },
+      "description": "Talent seek posts with comp card photos queried where status == ACTIVE."
+    },
+    "/chat_threads/{threadId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Chat threads queried where participantUids array-contains uid."
+    },
+    "/chat_threads/{threadId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Chat messages queried where participantUids array-contains uid."
+    },
+    "/notifications/{id}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "User notifications queried where recipientUid == uid."
+    },
+    "/reports/{id}": {
+      "schema": { "$ref": "#/entities/UserReport" },
+      "description": "User safety reports."
+    }
+  }
+}
